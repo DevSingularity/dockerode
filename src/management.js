@@ -55,8 +55,11 @@ managementApp.post('/container', async (req, res) => {
 
     //TODO: connect this container to the network same as which the server is running on
 
+    const networkName = docker.getNetwork('deploy-engine-network');
+    
     await container.start();
     const containerInfo = await container.inspect();
+    networkName.connect({ Container: containerInfo.Id });
 
     console.log(`Container started with ID: ${container.id} and Name: ${containerInfo.Name}`);
     return res.status(201).json({

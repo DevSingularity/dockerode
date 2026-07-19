@@ -1,0 +1,18 @@
+services:
+
+  api:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - MANAGEMENT_PORT=8000
+    ports:
+      - "8000:8000"
+    network:
+      - deploy-engine-network
+  
+networks:
+  deploy-engine-network:
+    name: deploy-engine-network
