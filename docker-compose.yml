@@ -10,7 +10,8 @@ services:
       - MANAGEMENT_PORT=8000
     ports:
       - "8000:8000"
-    network:
+      - "80:80"
+    networks:
       - deploy-engine-network
   
 networks:
